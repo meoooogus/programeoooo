@@ -1,50 +1,45 @@
 import java.io.*;
 import java.util.*;
 
-class Main {
+public class Main {
     static int[][] grid;
-    static int[] mr = {-1, 1, 0, 0};
-    static int[] mc = {0, 0, -1, 1};
-
+    static int[][] dist;
+    static int[] dr = new int[]{-1, 1, 0, 0};
+    static int[] dc = new int[]{0, 0, -1, 1};
+    static int n, m;
+    
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
-        int N = Integer.parseInt(st.nextToken());
-        int M = Integer.parseInt(st.nextToken());
-        grid = new int[N][M];
-        for (int i = 0; i < N; i++) {
-            char[] charArray = br.readLine().toCharArray();
-            for (int j = 0; j < M; j++) {
-                grid[i][j] = charArray[j] - '0';
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        grid = new int[n][m];
+        dist = new int[n][m];
+        
+        for (int i = 0; i < n; i++) {
+            String s = br.readLine();
+            for (int j = 0; j < m; j++) {
+                grid[i][j] = s.charAt(j) - '0';
             }
         }
-        System.out.println(bfs(N, M));
+        bfs(0, 0);
+        System.out.println(dist[n-1][m-1]);
     }
-
-    static int bfs(int N, int M) {
+    public static void bfs(int sr, int sc) {
         Deque<int[]> q = new ArrayDeque<>();
-        int[][] dist = new int[N][M];
-
-        int[] cur;
-        int nr, nc;
-        int r, c;
-        q.offer(new int[] {0, 0});
-        dist[0][0] = 1;
-        while (!q.isEmpty()) {
-            cur = q.poll();
-            r = cur[0];
-            c = cur[1];
-            for (int i = 0; i < 4; i++) {
-                nr = r + mr[i];
-                nc = c + mc[i];
-                if (nr < 0 || nr >= N) continue;
-                if (nc < 0 || nc >= M) continue;
-                if (grid[nr][nc] == 0) continue;
-                if (dist[nr][nc] != 0) continue;
-                q.offer(new int[] {nr, nc});
-                dist[nr][nc] = dist[r][c] + 1;
+        q.offer(new int[]{sr, sc});
+        dist[sr][sc] = 1;
+        
+        while(!q.isEmpty()) {
+            int[] cur = q.poll();
+            for (int d = 0; d < 4; d++) {
+                int nr = cur[0] + dr[d];
+                int nc = cur[1] + dc[d];
+                if (nr < 0 || nc < 0 || nr >= n || nc >= m) continue;
+                if (grid[nr][nc] == 0 || dist[nr][nc] != 0) continue;
+                dist[nr][nc] = dist[cur[0]][cur[1]] + 1;
+                q.offer(new int[]{nr, nc});
             }
         }
-        return dist[N-1][M-1];
     }
-}
+} 

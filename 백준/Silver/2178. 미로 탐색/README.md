@@ -1,58 +1,58 @@
 # [Silver I] 미로 탐색 - 2178 
 
-[문제 링크](https://www.acmicpc.net/problem/2178) 
+[문제 링크](https://acmicpc.net/problem/2178) 
 
 ### 성능 요약
 
-메모리: 14544 KB, 시간: 112 ms
+메모리: 14912 KB, 시간: 115 ms, 언어: Java 11
 
 ### 분류
 
-그래프 이론, 그래프 탐색, 너비 우선 탐색, 격자 그래프
+너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프
 
 ### 제출 일자
 
-2026년 1월 30일 01:41:28
+2026년 12월 30일 14:18:09
 
 ### 문제 설명
 
 <p>N×M크기의 배열로 표현되는 미로가 있다.</p>
 
 <table class="table table-bordered" style="width:18%">
-	<tbody>
-		<tr>
-			<td style="width:3%">1</td>
-			<td style="width:3%">0</td>
-			<td style="width:3%">1</td>
-			<td style="width:3%">1</td>
-			<td style="width:3%">1</td>
-			<td style="width:3%">1</td>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>0</td>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>1</td>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>1</td>
-			<td>1</td>
-			<td>0</td>
-			<td>1</td>
-			<td>1</td>
-		</tr>
-	</tbody>
+<tbody>
+<tr>
+<td style="width:3%">1</td>
+<td style="width:3%">0</td>
+<td style="width:3%">1</td>
+<td style="width:3%">1</td>
+<td style="width:3%">1</td>
+<td style="width:3%">1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
 </table>
 
 <p>미로에서 1은 이동할 수 있는 칸을 나타내고, 0은 이동할 수 없는 칸을 나타낸다. 이러한 미로가 주어졌을 때, (1, 1)에서 출발하여 (N, M)의 위치로 이동할 때 지나야 하는 최소의 칸 수를 구하는 프로그램을 작성하시오. 한 칸에서 다른 칸으로 이동할 때, 서로 인접한 칸으로만 이동할 수 있다.</p>
@@ -66,8 +66,4 @@
 ### 출력 
 
  <p>첫째 줄에 지나야 하는 최소의 칸 수를 출력한다. 항상 도착위치로 이동할 수 있는 경우만 입력으로 주어진다.</p>
-
-### 메모
- <p>1. 격자형 문제에서는 visited 배열 대신 distance 배열을 사용하면, 이동 거리 관리와 방문 여부 확인을 동시에 처리할 수 있다.
- <br>2. 입력 단계에서 공백 없이 문자열이 주어져 toCharArray()로 격자를 초기화했다. 이 과정에서 문자를 그대로 저장하는 실수를 했는데, char - '0' 연산을 사용하면 문자를 정수로 변환할 수 있다는 점을 기억하자.</p>
 

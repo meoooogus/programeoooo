@@ -1,73 +1,56 @@
 import java.io.*;
 import java.util.*;
 
-class Main {
-
+public class Main {
     static int[][] grid;
-    static int[][] distance;
-    static int[] dr = new int[] {-1, 1, 0, 0};
-    static int[] dc = new int[] {0, 0, -1, 1};
-    static int N; // 행
-    static int M; // 열
-
-    static List<int[]> vertex = new ArrayList<>();
-
+    static int[][] visited;
+    static int[] dr = new int[]{-1, 1, 0, 0};
+    static int[] dc = new int[]{0, 0, -1, 1};
+    static Deque<int[]> q = new ArrayDeque<>();
+    static int N, M;
+    static int amount = 0;
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
         M = Integer.parseInt(st.nextToken());
         N = Integer.parseInt(st.nextToken());
-
         grid = new int[N][M];
-        distance = new int[N][M];
-
+        visited = new int[N][M];
+        
         for (int i = 0; i < N; i++) {
             st = new StringTokenizer(br.readLine());
             for (int j = 0; j < M; j++) {
-                int value = Integer.parseInt(st.nextToken());
-                grid[i][j] = value;
-                if (value == 1)
-                    vertex.add(new int[] {i, j});
+                int val = Integer.parseInt(st.nextToken());
+                grid[i][j] = val;
+                if (val == 1) {
+                    q.offer(new int[]{i, j});
+                    visited[i][j] = 1;
+                } else if (val == 0) {
+                    amount++;
+                }
             }
         }
-        System.out.println(bfs());
-
+        if (amount == 0) System.out.println(0);
+        else System.out.println(bfs());
     }
-
-    static int bfs() {
-        int nr, nc;
-        Deque<int[]> q = new ArrayDeque<>();
-        for (int[] arr : vertex) {
-            q.offer(arr);
-        }
-        int r, c;
-
+    
+    public static int bfs() {
+        int result = 0;
         while (!q.isEmpty()) {
             int[] cur = q.poll();
-            r = cur[0];
-            c = cur[1];
-            for (int i = 0; i < 4; i++) {
-                nr = r + dr[i];
-                nc = c + dc[i];
-                if (nr < 0 || nr >= N) continue;
-                if (nc < 0 || nc >= M) continue;
-                if (grid[nr][nc] != 0) continue;
-                distance[nr][nc] = distance[r][c] + 1;
-                grid[nr][nc] = 1;
-                q.offer(new int[] {nr, nc});
+            for (int d = 0; d < 4; d++) {
+                int nr = cur[0] + dr[d];
+                int nc = cur[1] + dc[d];
+                if (nr < 0 || nr >= N || nc < 0 || nc >= M) continue;
+                if (grid[nr][nc] == -1) continue;
+                if (visited[nr][nc] != 0) continue;
+                visited[nr][nc] = visited[cur[0]][cur[1]] + 1;
+                result = visited[nr][nc];
+                q.offer(new int[]{nr, nc});
+                amount--;
             }
         }
-
-        int max = 0;
-        for (int i = 0; i < N; i++) {
-            for (int j = 0; j < M; j++) {
-                if (distance[i][j] > max) {
-                    max = distance[i][j];
-                }
-                if (grid[i][j] == 0)
-                    return -1;
-            }
-        }
-        return max;
+        if (amount != 0) return -1;
+        return result-1;
     }
 }
